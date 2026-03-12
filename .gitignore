@@ -1,0 +1,33 @@
+# Project-specific
+fix-encoding.ps1
+allotment/*
+CouponStatement/*
+PSA/*
+SubscriptionDoc/*
+docs/*
+db/*
+.backup/
+
+# VSCode
+.vscode/
+
+# Excel temporary / lock files
+~$*.xls*
+~$*.xlsm
+~$*.xlsx
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Backup / temp files
+*.bak
+*.tmp
+*.log
+*.~*
+
+# IDE
+.idea/
+*.suo
+*.user
