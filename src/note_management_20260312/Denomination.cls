@@ -22,6 +22,7 @@ Private udtProps As Props
 Private WithEvents objValid As BrokenRules
 Attribute objValid.VB_VarHelpID = -1
 
+
 '*********************************** Properties ***********************************
 '***** EffectiveDate *****
 Public Property Let EffectiveDate(value As Variant)

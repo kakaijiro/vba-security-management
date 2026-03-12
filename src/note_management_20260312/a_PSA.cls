@@ -80,9 +80,9 @@ Public Function createPSA(SpcNum As Integer, _
 
     'Save the doc
     Dim strFileName As String
-    strFileName = "???????÷?n?_?????yJM" & SpcNum & "?z?ys" & WorksheetFunction.Text(old_SeriesNum, "00") & _
-                "_s" & WorksheetFunction.Text(new_SeriesNum, "00") & _
-                "?z?y" & WorksheetFunction.Text(Maturity, "yyyy.mm.dd") & "?z_" & _
+    strFileName = "譲渡契約書_合同会社●●●" & SpcNum & "号第" & WorksheetFunction.Text(old_SeriesNum, "00") & _
+                 WorksheetFunction.Text(new_SeriesNum, "00") & _
+                "回債" & WorksheetFunction.Text(Maturity, "yyyy.mm.dd") & "償還_" & _
                 WorksheetFunction.Text(NoteholderNum, "000") & "_" & _
                 WorksheetFunction.Text(Now(), "yyyymmdd") & ".docx"
     strPath = ThisWorkbook.path & "\" & "PSA" & "\" & strFileName
@@ -105,4 +105,5 @@ End Function
 Private Sub Class_Initialize()
     
 End Sub
+
 

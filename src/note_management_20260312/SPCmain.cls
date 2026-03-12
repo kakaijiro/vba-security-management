@@ -1025,7 +1025,7 @@ Private Function createLRN() As LRN
         Set objNH = objLRN.Noteholders.Add
         
         With objNH
-            .reference = "JM" & Conduit() & "/" & WorksheetFunction.Text(rng.Cells(i, 4), "00") & _
+            .reference = "spc" & Conduit() & "/" & WorksheetFunction.Text(rng.Cells(i, 4), "00") & _
                         "/" & WorksheetFunction.Text(rng.Cells(i, 1), "000")
             .名前 = rng.Cells(i, 2)
             .住所 = rng.Cells(i, 3)
@@ -1120,6 +1120,7 @@ End Sub
 Private Sub objValid_NoBrokenRules()
   RaiseEvent Valid(True)
 End Sub
+
 
 
 
