@@ -11,11 +11,13 @@ Microsoft Access データベースと連携し、社債の保有者情報・支
 
 ```
 vba_security_management/
-├── src/                    # VBA ソースコード（excel-vba-sync で UTF-8 エクスポート）
+├── src/                    # VBA ソースコード（excel-vba-sync 等でエクスポート）
+│   └── note_management_*/  # Excel ファイル名と同名のフォルダにモジュール出力
 ├── db/                     # Access データベース (.mdb)
-├── template/               # Word 文書テンプレート (.docx)
+├── templates/              # Word 文書テンプレート (.docx)
+├── docs/                   # 開発環境・同期ツールの知見
+├── scripts/                # ユーティリティ（strip-vb-varhelpid.ps1 等）
 ├── public/                 # 公開用リソース（ER図など）
-├── fix-encoding.ps1        # VBA エクスポート後の文字化け解消スクリプト
 └── README.md
 ```
 
@@ -55,7 +57,7 @@ vba_security_management/
 
 ## テンプレート
 
-`template/` フォルダには以下の Word テンプレートが含まれます。
+`templates/` フォルダには以下の Word テンプレートが含まれます。
 
 - 社債割当通知書（新規・ROE・ROI・ROD・借換債）
 - 社債権譲渡契約書
@@ -72,20 +74,18 @@ vba_security_management/
 
 ## 開発・メンテナンス
 
-### VBA ソースの同期（src/ ⇄ VBE）
+### 開発環境
 
-- **excel-vba-sync**（UTF-8）をメインの同期ツールとして推奨。導入計画は [docs/EXCEL_VBA_SYNC_INTRODUCTION.md](docs/EXCEL_VBA_SYNC_INTRODUCTION.md) を参照。
-- Rubberduck の手順・文字化け対策・Parse Error の対処法は [docs/VBA_SYNC_GUIDE.md](docs/VBA_SYNC_GUIDE.md) を参照。
+**VBE をメイン**とし、Cursor はコードアドバイス用にコピペで利用することを推奨。同期ツール（Rubberduck, excel-vba-sync）には限界があり、導入は任意。
 
-### VBA ソースのエクスポート
+開発環境構築の試行錯誤で得た知見は [docs/DEVELOPMENT_ENVIRONMENT_LEARNINGS.md](docs/DEVELOPMENT_ENVIRONMENT_LEARNINGS.md) にまとめています。
 
-[Rubberduck](https://rubberduckvba.com/) で VBA プロジェクトをエクスポートした場合、文字化けを解消するには以下を実行します。
-
-```powershell
-.\fix-encoding.ps1
-```
-
-`src/` 内の `.cls`, `.bas`, `.doccls` を UTF-8（BOM なし）に変換します。
+| ドキュメント | 内容 |
+|-------------|------|
+| [DEVELOPMENT_ENVIRONMENT_LEARNINGS.md](docs/DEVELOPMENT_ENVIRONMENT_LEARNINGS.md) | 各ツールの限界・推奨ワークフロー |
+| [VBA_SYNC_GUIDE.md](docs/VBA_SYNC_GUIDE.md) | Rubberduck の同期・文字化け対策 |
+| [EXCEL_VBA_SYNC_INTRODUCTION.md](docs/EXCEL_VBA_SYNC_INTRODUCTION.md) | excel-vba-sync の導入計画 |
+| [EXCEL_VBA_SYNC_WITHEVENTS_ISSUE.md](docs/EXCEL_VBA_SYNC_WITHEVENTS_ISSUE.md) | WithEvents 時の VB_VarHelpID エラー対処 |
 
 ### シート構成（Excel ブック）
 
@@ -95,17 +95,17 @@ vba_security_management/
 
 ### パス指定（相対パス対応）
 
-Excel ブックの保存場所を基準とした相対パスを指定できます。絶対パスも従来通り利用可能です。
+Excel ブックの保存場所を基準とした相対パスを指定できます。
 
 | 名前付き範囲 | 用途 | 相対パス例 |
 |-------------|------|-----------|
-| `templatePath` | 社債割当通知書（新規取得） | `template\社債割当通知書【template】_201108131946.docx` |
-| `templateRollOverEqual` | 社債割当通知書（ロールオーバー同額） | `template\社債割当通知書【template_ROE】借換債_201609130605.docx` |
-| `templateRollOverIncreased` | 社債割当通知書（ロールオーバー増額） | `template\社債割当通知書【template_ROI】_201108131946.docx` |
-| `templateRollOverDecreased` | 社債割当通知書（ロールオーバー減額） | `template\社債割当通知書【template_ROD】_201108131946.docx` |
-| `CouponStatement` | 利息計算書テンプレート | `template\利息計算書_s0_【TEMPLATE】_201309211546.docx` |
-| `PSA` | 社債権譲渡契約書 | `template\社債権譲渡契約書_【template】_201608252318.docx` |
-| `CallNotice` | 社債繰上償還通知書 | `template\社債繰上償還通知書_template_202109061704.docx` |
+| `templatePath` | 社債割当通知書（新規取得） | `templates\社債割当通知書【template】_201108131946.docx` |
+| `templateRollOverEqual` | 社債割当通知書（ロールオーバー同額） | `templates\社債割当通知書【template_ROE】借換債_201609130605.docx` |
+| `templateRollOverIncreased` | 社債割当通知書（ロールオーバー増額） | `templates\社債割当通知書【template_ROI】_201108131946.docx` |
+| `templateRollOverDecreased` | 社債割当通知書（ロールオーバー減額） | `templates\社債割当通知書【template_ROD】_201108131946.docx` |
+| `CouponStatement` | 利息計算書テンプレート | `templates\利息計算書_s0_【TEMPLATE】_201309211546.docx` |
+| `PSA` | 社債権譲渡契約書 | `templates\社債権譲渡契約書_【template】_201608252318.docx` |
+| `CallNotice` | 社債繰上償還通知書 | `templates\社債繰上償還通知書_template_202109061704.docx` |
 | `SubscriptionPackage` | 申込書類パッケージ | （該当ファイルがある場合） |
 | `dbPath` | データベース | `db\db.mdb` |
 
@@ -119,6 +119,6 @@ Excel ブックの保存場所を基準とした相対パスを指定できま�
 
 - **出力フォルダ**: `allotment/`, `CouponStatement/`, `PSA/`, `SubscriptionDoc/`（生成された文書の出力先）
 - **Excel 一時ファイル**: `~$*.xls*`, `~$*.xlsm`, `~$*.xlsx`
-- **その他**: `fix-encoding.ps1`, `.vscode/`, バックアップ・一時ファイル等
+- **その他**: `.vscode/`, バックアップ・一時ファイル等
 
-`db/` および `template/` はバージョン管理対象です。
+`db/`、`templates/`、`docs/`、`scripts/` はバージョン管理対象です。

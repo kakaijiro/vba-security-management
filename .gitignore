@@ -4,8 +4,8 @@ allotment/*
 CouponStatement/*
 PSA/*
 SubscriptionDoc/*
-docs/*
 db/*
+scripts/
 .backup/
 
 # VSCode
