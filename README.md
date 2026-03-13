@@ -52,15 +52,15 @@ vba_security_management/
 | `a_SubscriptionDoc` | 申込書類の作成 |
 | `a_CouponStatement` | クーポン（利払い）明細書の作成 |
 | `a_CallNotice` | 繰上償還通知書の作成 |
-| `a_PSA` | PSA（Payment and Settlement Agency）関連処理 |
+| `a_PSA` | PSA（Purchase and Subscription Agreement）関連処理 |
 | `SPCmain` | メイン処理・DB 接続・LRN 管理 |
 
 ## テンプレート
 
 `templates/` フォルダには以下の Word テンプレートが含まれます。
 
-- 社債割当通知書（新規・ROE・ROI・ROD・借換債）
-- 社債権譲渡契約書
+- 社債割当通知書（新規・ROE・ROI・ROD）
+- 利息計算書
 - 社債繰上償還通知書
 
 各テンプレートには所定のブックマークが埋め込まれており、VBA から値を差し込んで文書を生成します。
@@ -104,9 +104,7 @@ Excel ブックの保存場所を基準とした相対パスを指定できま�
 | `templateRollOverIncreased` | 社債割当通知書（ロールオーバー増額） | `templates\社債割当通知書【template_ROI】_201108131946.docx` |
 | `templateRollOverDecreased` | 社債割当通知書（ロールオーバー減額） | `templates\社債割当通知書【template_ROD】_201108131946.docx` |
 | `CouponStatement` | 利息計算書テンプレート | `templates\利息計算書_s0_【TEMPLATE】_201309211546.docx` |
-| `PSA` | 社債権譲渡契約書 | `templates\社債権譲渡契約書_【template】_201608252318.docx` |
 | `CallNotice` | 社債繰上償還通知書 | `templates\社債繰上償還通知書_template_202109061704.docx` |
-| `SubscriptionPackage` | 申込書類パッケージ | （該当ファイルがある場合） |
 | `dbPath` | データベース | `db\db.mdb` |
 
 ## ライセンス・注意事項
